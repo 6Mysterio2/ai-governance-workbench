@@ -22,7 +22,8 @@ import httpx
 
 OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
 DEFAULT_OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "")
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
+GEMINI_FALLBACK_MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-2.5-flash"]
 OPENAI_COMPAT_MODEL = os.getenv("OPENAI_MODEL", "llama-3.3-70b-versatile")
 
 # Abstention thresholds
@@ -176,18 +177,29 @@ class LocalLLMProvider:
 
         if backend == "gemini":
             api_key = os.environ["GEMINI_API_KEY"]
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
             payload = {
                 "systemInstruction": {"parts": [{"text": system_prompt}]},
                 "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
                 "generationConfig": {"temperature": temperature, "maxOutputTokens": 900},
             }
-            resp = httpx.post(url, params={"key": api_key}, json=payload, timeout=60.0)
-            resp.raise_for_status()
-            data = resp.json()
-            text = data["candidates"][0]["content"]["parts"][0]["text"]
-            self.model = GEMINI_MODEL
-            return _strip_think_blocks(text)
+            candidates = [GEMINI_MODEL] + [
+                m for m in GEMINI_FALLBACK_MODELS if m != GEMINI_MODEL
+            ]
+            last_resp = None
+            for candidate in candidates:
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{candidate}:generateContent"
+                resp = httpx.post(url, params={"key": api_key}, json=payload, timeout=60.0)
+                if resp.status_code in (400, 404):
+                    last_resp = resp
+                    continue
+                resp.raise_for_status()
+                data = resp.json()
+                text = data["candidates"][0]["content"]["parts"][0]["text"]
+                self.model = candidate
+                return _strip_think_blocks(text)
+            if last_resp is not None:
+                last_resp.raise_for_status()
+            raise RuntimeError("No supported Gemini Flash model responded.")
 
         if backend in ("groq", "openai"):
             api_key = os.getenv("GROQ_API_KEY") or os.environ["OPENAI_API_KEY"]
