@@ -23,7 +23,13 @@ import httpx
 OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
 DEFAULT_OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "")
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
-GEMINI_FALLBACK_MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-2.5-flash"]
+GEMINI_FALLBACK_MODELS = [
+    "gemini-3.8-flash",
+    "gemini-3.7-flash",
+    "gemini-3.6-flash",
+    "gemini-3.5-flash",
+    "gemini-flash-latest",
+]
 OPENAI_COMPAT_MODEL = os.getenv("OPENAI_MODEL", "llama-3.3-70b-versatile")
 
 # Abstention thresholds
@@ -180,7 +186,7 @@ class LocalLLMProvider:
             payload = {
                 "systemInstruction": {"parts": [{"text": system_prompt}]},
                 "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
-                "generationConfig": {"temperature": temperature, "maxOutputTokens": 900},
+                "generationConfig": {"temperature": temperature, "maxOutputTokens": 1500},
             }
             candidates = [GEMINI_MODEL] + [
                 m for m in GEMINI_FALLBACK_MODELS if m != GEMINI_MODEL
@@ -188,13 +194,24 @@ class LocalLLMProvider:
             last_resp = None
             for candidate in candidates:
                 url = f"https://generativelanguage.googleapis.com/v1beta/models/{candidate}:generateContent"
-                resp = httpx.post(url, params={"key": api_key}, json=payload, timeout=60.0)
+                resp = httpx.post(
+                    url,
+                    headers={"x-goog-api-key": api_key},
+                    json=payload,
+                    timeout=55.0,
+                )
                 if resp.status_code in (400, 404):
                     last_resp = resp
                     continue
                 resp.raise_for_status()
                 data = resp.json()
-                text = data["candidates"][0]["content"]["parts"][0]["text"]
+                parts = data["candidates"][0]["content"].get("parts", [])
+                answer_parts = [
+                    p["text"]
+                    for p in parts
+                    if p.get("text") and not p.get("thought")
+                ]
+                text = "\n".join(answer_parts) if answer_parts else parts[-1].get("text", "")
                 self.model = candidate
                 return _strip_think_blocks(text)
             if last_resp is not None:

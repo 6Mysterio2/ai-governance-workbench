@@ -315,7 +315,7 @@ async function runAsk(question, searchOnly = false) {
   out.innerHTML = `
     <div class="answer-box">
       <div class="loading-pulse">
-        ${searchOnly ? "Searching policy clauses..." : "Retrieving clauses &amp; generating grounded answer with local Ollama (typically 15–45s)..."}
+        ${searchOnly ? "Searching policy clauses..." : "Retrieving clauses &amp; generating grounded answer..."}
       </div>
     </div>
   `;
@@ -450,7 +450,7 @@ async function runSimulation(scenarioText, retrievalQuery = null) {
   submitBtn.disabled = true;
   out.innerHTML = `
     <div class="answer-box">
-      <div class="loading-pulse">Retrieving clauses &amp; simulating governance obligations with local Ollama (typically 15–45s)...</div>
+      <div class="loading-pulse">Retrieving clauses &amp; simulating governance obligations...</div>
     </div>
   `;
   sourcesBox.innerHTML = `<div class="empty-state">Searching policy corpus...</div>`;
