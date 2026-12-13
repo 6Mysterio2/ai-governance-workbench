@@ -25,10 +25,10 @@ DEFAULT_OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "")
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
 GEMINI_FALLBACK_MODELS = [
     "gemini-3.8-flash",
-    "gemini-3.7-flash",
-    "gemini-3.6-flash",
     "gemini-3.5-flash",
     "gemini-flash-latest",
+    "gemini-3.1-flash-lite",
+    "gemini-3.6-flash",
 ]
 OPENAI_COMPAT_MODEL = os.getenv("OPENAI_MODEL", "llama-3.3-70b-versatile")
 
@@ -200,40 +200,48 @@ class LocalLLMProvider:
             candidates = [GEMINI_MODEL] + [
                 m for m in GEMINI_FALLBACK_MODELS if m != GEMINI_MODEL
             ]
-            last_resp = None
+            last_err: Optional[Exception] = None
             for candidate in candidates:
                 url = f"https://generativelanguage.googleapis.com/v1beta/models/{candidate}:generateContent"
-                resp = httpx.post(
-                    url,
-                    headers={"x-goog-api-key": api_key},
-                    json=payload,
-                    timeout=55.0,
-                )
-                # Retry once without thinkingConfig if a model rejects it
-                if resp.status_code == 400 and "thinkingConfig" in payload["generationConfig"]:
-                    fallback_cfg = {k: v for k, v in gen_cfg.items() if k != "thinkingConfig"}
+                try:
                     resp = httpx.post(
                         url,
                         headers={"x-goog-api-key": api_key},
-                        json={**payload, "generationConfig": fallback_cfg},
-                        timeout=55.0,
+                        json=payload,
+                        timeout=25.0,
                     )
-                if resp.status_code in (400, 404):
-                    last_resp = resp
+                    # Retry once without thinkingConfig if a model rejects it
+                    if resp.status_code == 400 and "thinkingConfig" in payload["generationConfig"]:
+                        fallback_cfg = {k: v for k, v in gen_cfg.items() if k != "thinkingConfig"}
+                        resp = httpx.post(
+                            url,
+                            headers={"x-goog-api-key": api_key},
+                            json={**payload, "generationConfig": fallback_cfg},
+                            timeout=25.0,
+                        )
+                    if resp.status_code in (400, 404, 429, 500, 502, 503, 504):
+                        last_err = httpx.HTTPStatusError(
+                            f"HTTP {resp.status_code} from {candidate}",
+                            request=resp.request,
+                            response=resp,
+                        )
+                        continue
+                    resp.raise_for_status()
+                    data = resp.json()
+                    parts = data["candidates"][0]["content"].get("parts", [])
+                    answer_parts = [
+                        p["text"]
+                        for p in parts
+                        if p.get("text") and not p.get("thought")
+                    ]
+                    text = "\n".join(answer_parts) if answer_parts else parts[-1].get("text", "")
+                    self.model = candidate
+                    return _strip_think_blocks(text)
+                except httpx.TimeoutException as exc:
+                    last_err = exc
                     continue
-                resp.raise_for_status()
-                data = resp.json()
-                parts = data["candidates"][0]["content"].get("parts", [])
-                answer_parts = [
-                    p["text"]
-                    for p in parts
-                    if p.get("text") and not p.get("thought")
-                ]
-                text = "\n".join(answer_parts) if answer_parts else parts[-1].get("text", "")
-                self.model = candidate
-                return _strip_think_blocks(text)
-            if last_resp is not None:
-                last_resp.raise_for_status()
+            if last_err is not None:
+                raise last_err
             raise RuntimeError("No supported Gemini Flash model responded.")
 
         if backend in ("groq", "openai"):

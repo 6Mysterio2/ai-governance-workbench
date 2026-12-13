@@ -25,8 +25,12 @@ function escapeHtml(str) {
 }
 
 function formatWithCitations(text, targetPrefix) {
-  const safe = escapeHtml(text);
-  return safe.replace(/[\[(](S\d+(?:\s*[,;]\s*S\d+)*)[\])]/g, (_, inner) => {
+  let html = escapeHtml(text);
+  // Render simple markdown bullets (* ) and bold (**text**) cleanly
+  html = html.replace(/^\s*\*\s+/gm, "• ");
+  html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  // Convert clickable [S#] or (S#) citation tags
+  return html.replace(/[\[(](S\d+(?:\s*[,;]\s*S\d+)*)[\])]/g, (_, inner) => {
     return inner
       .split(/\s*[,;]\s*/)
       .map((tag) => {
