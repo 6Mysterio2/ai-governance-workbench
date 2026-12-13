@@ -1,0 +1,191 @@
+[
+  {
+    "id": "cset-agora",
+    "name": "CSET & AGORA Archive",
+    "url": "https://agora.eto.tech/",
+    "entity_type": "Tracker/Database",
+    "governance_lever": "International Diplomacy",
+    "jurisdiction": "Global",
+    "blurb": "Georgetown CSET's searchable archive of global AI laws and standards."
+  },
+  {
+    "id": "iaps",
+    "name": "Institute for AI Policy & Strategy (IAPS)",
+    "url": "https://www.iaps.ai/",
+    "entity_type": "Think Tank",
+    "governance_lever": "Compute & Hardware",
+    "jurisdiction": "US",
+    "blurb": "Research on compute governance, export controls, and frontier AI security."
+  },
+  {
+    "id": "rand-ai",
+    "name": "RAND Technology & Security Policy",
+    "url": "https://www.rand.org/",
+    "entity_type": "Think Tank",
+    "governance_lever": "Compute & Hardware",
+    "jurisdiction": "US",
+    "blurb": "Empirical studies on securing AI model weights and risk thresholds."
+  },
+  {
+    "id": "fli",
+    "name": "Future of Life Institute (FLI)",
+    "url": "https://futureoflife.org/",
+    "entity_type": "Think Tank",
+    "governance_lever": "International Diplomacy",
+    "jurisdiction": "EU",
+    "blurb": "Tracks global AI policy and hosts the EU AI Act Compliance Checker."
+  },
+  {
+    "id": "lawai",
+    "name": "Institute for Law & AI (LawAI)",
+    "url": "https://www.law-ai.org/",
+    "entity_type": "Think Tank",
+    "governance_lever": "Liability & Law",
+    "jurisdiction": "Global",
+    "blurb": "Legal research on AI liability, EU regulation, and autonomous agents."
+  },
+  {
+    "id": "carnegie-ai",
+    "name": "Carnegie Endowment AI Initiative",
+    "url": "https://carnegieendowment.org/",
+    "entity_type": "Think Tank",
+    "governance_lever": "International Diplomacy",
+    "jurisdiction": "Global",
+    "blurb": "Analysis of multilateral AI diplomacy, defense, and Global South governance."
+  },
+  {
+    "id": "turing-hub",
+    "name": "AI Standards Hub (UK)",
+    "url": "https://aistandardshub.org/",
+    "entity_type": "Tracker/Database",
+    "governance_lever": "Model Evaluations & Red-Teaming",
+    "jurisdiction": "UK",
+    "blurb": "Observatory mapping international ISO/IEC technical standards to AI assurance."
+  },
+  {
+    "id": "concordia-ai",
+    "name": "Concordia AI",
+    "url": "https://concordia-ai.com/",
+    "entity_type": "Think Tank",
+    "governance_lever": "International Diplomacy",
+    "jurisdiction": "China",
+    "blurb": "Tracks Chinese AI governance and bilateral safety research."
+  },
+  {
+    "id": "paper-compute-gov",
+    "name": "Computing Power & Governance of AI (Sastry et al.)",
+    "url": "https://arxiv.org/abs/2402.08797",
+    "entity_type": "Paper/Framework",
+    "governance_lever": "Compute & Hardware",
+    "jurisdiction": "Global",
+    "blurb": "Blueprint for governing advanced AI via chip supply chains and clusters."
+  },
+  {
+    "id": "paper-frontier-reg",
+    "name": "Frontier AI Regulation (Anderljung et al.)",
+    "url": "https://arxiv.org/abs/2307.03718",
+    "entity_type": "Paper/Framework",
+    "governance_lever": "Model Evaluations & Red-Teaming",
+    "jurisdiction": "Global",
+    "blurb": "Introduces compute thresholds, pre-deployment evals, and frontier licensing."
+  },
+  {
+    "id": "paper-ai-agents",
+    "name": "Visibility into AI Agents (Chan et al.)",
+    "url": "https://arxiv.org/abs/2401.13138",
+    "entity_type": "Paper/Framework",
+    "governance_lever": "Agent Governance",
+    "jurisdiction": "Global",
+    "blurb": "Governance primitives—agent IDs, logging, and monitoring—for autonomous agents."
+  },
+  {
+    "id": "paper-risk-repo",
+    "name": "The AI Risk Repository Paper (Slattery et al.)",
+    "url": "https://arxiv.org/abs/2408.12622",
+    "entity_type": "Paper/Framework",
+    "governance_lever": "Model Evaluations & Red-Teaming",
+    "jurisdiction": "Global",
+    "blurb": "Causal and domain meta-taxonomy of over 700 documented AI risks."
+  },
+  {
+    "id": "nl-transformer",
+    "name": "Transformer Newsletter",
+    "url": "https://www.transformernews.ai/",
+    "entity_type": "Newsletter/Feed",
+    "governance_lever": "International Diplomacy",
+    "jurisdiction": "Global",
+    "blurb": "Weekly synthesis of frontier AI labs, safety news, and policy shifts."
+  },
+  {
+    "id": "nl-cais",
+    "name": "CAIS AI Safety Newsletter",
+    "url": "https://newsletter.safe.ai/",
+    "entity_type": "Newsletter/Feed",
+    "governance_lever": "Model Evaluations & Red-Teaming",
+    "jurisdiction": "Global",
+    "blurb": "Concise roundups of new safety benchmarks, alignment papers, and laws."
+  },
+  {
+    "id": "nl-chinatalk",
+    "name": "ChinaTalk",
+    "url": "https://www.chinatalk.media/",
+    "entity_type": "Newsletter/Feed",
+    "governance_lever": "Compute & Hardware",
+    "jurisdiction": "China",
+    "blurb": "Deep dives on semiconductor export controls and Chinese AI policy."
+  },
+  {
+    "id": "nl-gradientflow",
+    "name": "Gradient Flow",
+    "url": "https://gradientflow.com/",
+    "entity_type": "Newsletter/Feed",
+    "governance_lever": "Agent Governance",
+    "jurisdiction": "US",
+    "blurb": "Enterprise AI trends, operational risk workflows, and MLOps analysis."
+  },
+  {
+    "id": "nl-aheadofai",
+    "name": "Ahead of AI (Sebastian Raschka)",
+    "url": "https://magazine.sebastianraschka.com/",
+    "entity_type": "Newsletter/Feed",
+    "governance_lever": "Model Evaluations & Red-Teaming",
+    "jurisdiction": "Global",
+    "blurb": "Technical explanations of LLM architectures and open-weights research."
+  },
+  {
+    "id": "nl-caip",
+    "name": "Center for AI Policy (CAIP)",
+    "url": "https://www.centeraipolicy.org/",
+    "entity_type": "Newsletter/Feed",
+    "governance_lever": "Liability & Law",
+    "jurisdiction": "US",
+    "blurb": "Tracks US federal and state legislation on catastrophic AI risk."
+  },
+  {
+    "id": "pod-80k",
+    "name": "80,000 Hours Podcast",
+    "url": "https://80000hours.org/podcast/",
+    "entity_type": "Newsletter/Feed",
+    "governance_lever": "International Diplomacy",
+    "jurisdiction": "Global",
+    "blurb": "Long-form interviews with AI governance and compute policy leaders."
+  },
+  {
+    "id": "pod-axrp",
+    "name": "AXRP (AI X-risk Research Podcast)",
+    "url": "https://axrp.net/",
+    "entity_type": "Newsletter/Feed",
+    "governance_lever": "Model Evaluations & Red-Teaming",
+    "jurisdiction": "Global",
+    "blurb": "Detailed technical interviews on alignment, evaluations, and oversight papers."
+  },
+  {
+    "id": "pod-lawfare",
+    "name": "The Lawfare Podcast",
+    "url": "https://www.lawfaremedia.org/podcasts-multimedia/podcast/the-lawfare-podcast",
+    "entity_type": "Newsletter/Feed",
+    "governance_lever": "Liability & Law",
+    "jurisdiction": "US",
+    "blurb": "Legal analysis of AI liability, copyright, executive orders, and security."
+  }
+]

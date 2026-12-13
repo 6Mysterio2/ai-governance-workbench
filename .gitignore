@@ -1,6 +1,6 @@
 .venv/
 .vercel/
-data/chroma_db/
+docs/
 __pycache__/
 *.pyc
 .DS_Store

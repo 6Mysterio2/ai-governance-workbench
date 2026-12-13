@@ -1,155 +1,272 @@
 [
   {
     "id": "bluedot",
-    "name": "BlueDot Impact — AI Governance & Safety Courses",
+    "name": "BlueDot Impact",
     "url": "https://bluedot.org/",
-    "category": "Courses & Careers",
-    "focus": "Structured Curriculum",
-    "description": "Free cohort-based and self-study curricula on Frontier AI Governance and AI Safety Fundamentals—covering capability evaluations, international coordination, compute, and contested policy debates.",
-    "why_useful": "Best structured starting point if you want a syllabus-style progression from technical foundations to frontier policy."
+    "category": "Learn",
+    "type": "Course",
+    "region": "Global",
+    "level": "Beginner",
+    "blurb": "Free cohort courses on AI governance and safety. Best starting point."
   },
   {
     "id": "80000hours",
-    "name": "80,000 Hours — AI Governance & Risk Profiles",
+    "name": "80,000 Hours",
     "url": "https://80000hours.org/",
-    "category": "Courses & Careers",
-    "focus": "Risk Analysis & Careers",
-    "description": "In-depth research profiles on loss-of-control risks, compute governance, responsible scaling policies (RSPs), info-security for model weights, and high-impact policy career paths.",
-    "why_useful": "Helps you understand *why* technical literacy matters in AI policy and where the biggest talent bottlenecks are."
+    "category": "Learn",
+    "type": "Guide",
+    "region": "Global",
+    "level": "Beginner",
+    "blurb": "Deep-dive profiles on AI risk and careers in AI policy."
   },
   {
     "id": "emergingtechpolicy",
-    "name": "Emerging Technology Policy Careers",
+    "name": "Emerging Tech Policy Careers",
     "url": "https://emergingtechpolicy.org/",
-    "category": "Courses & Careers",
-    "focus": "Policy Syllabi & Fellowships",
-    "description": "Curated reading lists, university AI governance syllabi, fellowship trackers, and practical guides for entering national security, regulatory, and think-tank AI policy roles.",
-    "why_useful": "Great bridge from beginner interest to actual policy readings, fellowships, and governance roles."
+    "category": "Learn",
+    "type": "Guide",
+    "region": "US",
+    "level": "Beginner",
+    "blurb": "Reading lists, fellowships and guides for breaking into AI policy."
   },
   {
     "id": "epoch",
     "name": "Epoch AI",
     "url": "https://epoch.ai/",
-    "category": "Compute, Trends & Think Tanks",
-    "focus": "Compute & Scaling Data",
-    "description": "Empirical research tracking AI training compute (FLOPs), GPU cluster buildouts, data center footprints, and how physical hardware trends inform compute thresholds in regulation.",
-    "why_useful": "Grounds policy debates in hard numbers rather than hype—essential for understanding why laws cite FLOP thresholds."
+    "category": "Research & Data",
+    "type": "Data",
+    "region": "Global",
+    "level": "Intermediate",
+    "blurb": "Data on AI compute and scaling, and why laws use FLOP thresholds."
   },
   {
     "id": "govai",
-    "name": "Centre for the Governance of AI (GovAI)",
+    "name": "GovAI",
     "url": "https://governance.ai/",
-    "category": "Compute, Trends & Think Tanks",
-    "focus": "Frontier Policy Research",
-    "description": "Leading academic and policy research institute publishing foundational papers on compute governance, visibility into AI development, model evaluations, and international treaties.",
-    "why_useful": "Go-to source for deep, rigorous whitepapers cited by governments and AI Safety Institutes."
+    "category": "Research & Data",
+    "type": "Research",
+    "region": "Global",
+    "level": "Advanced",
+    "blurb": "Leading research on compute governance, evaluations and international AI policy."
   },
   {
     "id": "stanford-ai-index",
-    "name": "Stanford HAI — AI Index Report",
+    "name": "Stanford AI Index",
     "url": "https://hai.stanford.edu/ai-index",
-    "category": "Compute, Trends & Think Tanks",
-    "focus": "Annual Global Benchmarks",
-    "description": "Comprehensive yearly data on AI technical performance, safety benchmarks, global legislative mentions, corporate investment, and public opinion.",
-    "why_useful": "Ideal for big-picture charts and facts when comparing AI adoption and regulation across regions."
+    "category": "Research & Data",
+    "type": "Report",
+    "region": "Global",
+    "level": "Beginner",
+    "blurb": "Annual data on AI progress, investment, policy and public opinion."
   },
   {
     "id": "oecd-ai",
-    "name": "OECD.AI Policy Observatory",
+    "name": "OECD.AI",
     "url": "https://oecd.ai/",
-    "category": "Compute, Trends & Think Tanks",
-    "focus": "Global Policy Tracker",
-    "description": "Live repository of national AI policies, the OECD AI Principles, incident monitors, and cross-country comparisons across 60+ jurisdictions.",
-    "why_useful": "Perfect for seeing how different countries translate shared AI principles into local policy initiatives."
+    "category": "Research & Data",
+    "type": "Tracker",
+    "region": "Global",
+    "level": "Intermediate",
+    "blurb": "Compare national AI policies and find trustworthy-AI tools."
   },
   {
     "id": "eu-ai-act-explorer",
-    "name": "EU AI Act Explorer (Future of Life Institute)",
+    "name": "EU AI Act Explorer",
     "url": "https://artificialintelligenceact.eu/",
-    "category": "Official Frameworks & Regulators",
-    "focus": "Interactive Legal Text",
-    "description": "Clean, searchable browser for the full EU AI Act—including Recitals, Articles, Annexes, compliance timelines, and a high-level compliance checker.",
-    "why_useful": "Much easier to read and navigate than raw Official Journal PDFs when studying specific Articles."
+    "category": "Rules & Regulators",
+    "type": "Law",
+    "region": "EU",
+    "level": "Intermediate",
+    "blurb": "Searchable full text of the AI Act, plus a compliance checker."
   },
   {
     "id": "eu-ai-act-servicedesk",
-    "name": "EU AI Act Service Desk (European Commission)",
+    "name": "EU AI Act Service Desk",
     "url": "https://ai-act-service-desk.ec.europa.eu/",
-    "category": "Official Frameworks & Regulators",
-    "focus": "Official EU Guidance",
-    "description": "The European Commission's official portal for exploring EU AI Act obligations, guidance documents, and implementation updates.",
-    "why_useful": "Authoritative primary source for official European Commission interpretations and templates."
+    "category": "Rules & Regulators",
+    "type": "Official guidance",
+    "region": "EU",
+    "level": "Intermediate",
+    "blurb": "The Commission's official AI Act guidance, FAQs and templates."
   },
   {
     "id": "nist-airc",
-    "name": "NIST AI Resource Center (AIRC)",
+    "name": "NIST AI Resource Center",
     "url": "https://airc.nist.gov/",
-    "category": "Official Frameworks & Regulators",
-    "focus": "US Risk Standards",
-    "description": "Home of the NIST AI Risk Management Framework (AI RMF 1.0), the Generative AI Profile (NIST AI 600-1), and practical cross-walk playbooks.",
-    "why_useful": "Industry-standard vocabulary (Govern, Map, Measure, Manage) used by both engineers and compliance teams."
+    "category": "Rules & Regulators",
+    "type": "Framework",
+    "region": "US",
+    "level": "Intermediate",
+    "blurb": "Home of the AI RMF, the GenAI Profile and the Playbook."
   },
   {
     "id": "hk-pcpd",
-    "name": "HK PCPD — AI Privacy Protection Hub",
+    "name": "HK PCPD AI Hub",
     "url": "https://www.pcpd.org.hk/english/electronic_classroom/ai/ai.html",
-    "category": "Official Frameworks & Regulators",
-    "focus": "Hong Kong Privacy & AI",
-    "description": "Portal by Hong Kong's Privacy Commissioner for Personal Data hosting the AI Model Personal Data Protection Framework, ethical AI guidance, and compliance checklists.",
-    "why_useful": "Essential regional reference for how Hong Kong regulates AI procurement, data protection, and human oversight."
+    "category": "Rules & Regulators",
+    "type": "Official guidance",
+    "region": "Hong Kong",
+    "level": "Beginner",
+    "blurb": "Hong Kong's AI data-protection framework and checklists."
   },
   {
     "id": "sg-ai-verify",
-    "name": "Singapore AI Verify Foundation",
+    "name": "AI Verify Foundation",
     "url": "https://aiverifyfoundation.sg/",
-    "category": "Official Frameworks & Regulators",
-    "focus": "APAC GenAI & Testing",
-    "description": "Publishes Singapore's Model AI Governance Framework for Generative AI along with open-source LLM testing toolkits like AI Verify and Project Moonshot.",
-    "why_useful": "Shows how APAC regulators pair clear GenAI principles with hands-on open-source evaluation software."
+    "category": "Rules & Regulators",
+    "type": "Framework + Tools",
+    "region": "Singapore",
+    "level": "Intermediate",
+    "blurb": "Singapore's GenAI framework and open-source AI testing tools."
   },
   {
     "id": "uk-aisi",
-    "name": "UK AI Safety Institute (AISI)",
-    "url": "https://www.gov.uk/government/organisations/ai-safety-institute",
-    "category": "Evaluations, Safety & Security",
-    "focus": "Government Model Evals",
-    "description": "Publicly funded research body evaluating frontier AI models for dangerous capabilities (cyber, bio, autonomous agents) and building open evaluation tooling like Inspect.",
-    "why_useful": "Demonstrates how governments actually test advanced models in practice rather than just writing rules on paper."
+    "name": "UK AI Security Institute",
+    "url": "https://www.aisi.gov.uk/",
+    "category": "Safety & Security",
+    "type": "Government",
+    "region": "UK",
+    "level": "Intermediate",
+    "blurb": "Government testing of frontier models; makers of the Inspect eval tool."
   },
   {
     "id": "metr",
-    "name": "METR (Model Evaluation & Threat Research)",
+    "name": "METR",
     "url": "https://metr.org/",
-    "category": "Evaluations, Safety & Security",
-    "focus": "Autonomous Capability Evals",
-    "description": "Nonprofit research organization designing rigorous benchmarks to test whether frontier AI models can execute autonomous tasks, self-replicate, or assist in dangerous domains.",
-    "why_useful": "Key technical leader behind pre-deployment frontier safety evaluations and time-horizon benchmarks."
+    "category": "Safety & Security",
+    "type": "Research",
+    "region": "Global",
+    "level": "Advanced",
+    "blurb": "Tests whether frontier models can act autonomously or dangerously."
   },
   {
     "id": "cais",
-    "name": "Center for AI Safety (CAIS)",
+    "name": "Center for AI Safety",
     "url": "https://safe.ai/",
-    "category": "Evaluations, Safety & Security",
-    "focus": "Technical AI Safety",
-    "description": "Research nonprofit working on technical robustness, machine unlearning, monitoring, and publishing an accessible textbook on AI safety and catastrophic risk.",
-    "why_useful": "Helpful for bridging policy concepts with the technical research problems engineers try to solve."
+    "category": "Safety & Security",
+    "type": "Research",
+    "region": "Global",
+    "level": "Intermediate",
+    "blurb": "Technical AI safety research and a free AI safety textbook."
   },
   {
     "id": "ai-incident-db",
     "name": "AI Incident Database",
     "url": "https://incidentdatabase.ai/",
-    "category": "Evaluations, Safety & Security",
-    "focus": "Real-World AI Harms",
-    "description": "Publicly indexed archive of thousands of documented real-world AI failures, hallucinations, biased systems, and security incidents.",
-    "why_useful": "Turns abstract 'AI risk' discussions into concrete, historical case studies you can analyze."
+    "category": "Safety & Security",
+    "type": "Database",
+    "region": "Global",
+    "level": "Beginner",
+    "blurb": "Thousands of real-world AI failures to learn from."
   },
   {
     "id": "owasp-genai",
-    "name": "OWASP GenAI Security Project",
+    "name": "OWASP GenAI Security",
     "url": "https://genai.owasp.org/",
-    "category": "Evaluations, Safety & Security",
-    "focus": "LLM & RAG Security",
-    "description": "Publishes the OWASP Top 10 for LLM & Generative AI Applications—covering prompt injection, sensitive data disclosure, vector/RAG weaknesses, and supply-chain risks.",
-    "why_useful": "Directly connects cybersecurity engineering to the exact RAG architecture you built in this project."
+    "category": "Safety & Security",
+    "type": "Standard",
+    "region": "Global",
+    "level": "Intermediate",
+    "blurb": "Top 10 security risks for LLM and GenAI apps."
+  },
+  {
+    "id": "mit-ai-risk",
+    "name": "MIT AI Risk Repository",
+    "url": "https://airisk.mit.edu/",
+    "category": "Research & Data",
+    "type": "Database",
+    "region": "Global",
+    "level": "Intermediate",
+    "blurb": "Classifies over 700 AI risks across causal sources and domains."
+  },
+  {
+    "id": "iapp-tracker",
+    "name": "IAPP Global AI Law Tracker",
+    "url": "https://iapp.org/resources/article/global-ai-legislation-tracker",
+    "category": "Rules & Regulators",
+    "type": "Tracker",
+    "region": "Global",
+    "level": "Intermediate",
+    "blurb": "Tracks AI legislation, national strategies, and enforcement globally."
+  },
+  {
+    "id": "iso-42001",
+    "name": "ISO/IEC 42001",
+    "url": "https://www.iso.org/standard/81230.html",
+    "category": "Rules & Regulators",
+    "type": "Standard",
+    "region": "Global",
+    "level": "Advanced",
+    "blurb": "First certifiable international standard for an AI Management System."
+  },
+  {
+    "id": "nist-playbook",
+    "name": "NIST AI RMF Playbook",
+    "url": "https://airc.nist.gov/airmf-resources/playbook/",
+    "category": "Rules & Regulators",
+    "type": "Framework",
+    "region": "US",
+    "level": "Intermediate",
+    "blurb": "Tactical actions for Govern, Map, Measure, and Manage outcomes."
+  },
+  {
+    "id": "intl-ai-safety-report",
+    "name": "International AI Safety Report",
+    "url": "https://internationalaisafetyreport.org/",
+    "category": "Research & Data",
+    "type": "Report",
+    "region": "Global",
+    "level": "Intermediate",
+    "blurb": "Global expert synthesis on frontier AI risks and safeguards."
+  },
+  {
+    "id": "mitre-atlas",
+    "name": "MITRE ATLAS",
+    "url": "https://atlas.mitre.org/",
+    "category": "Safety & Security",
+    "type": "Standard",
+    "region": "Global",
+    "level": "Advanced",
+    "blurb": "Adversarial tactics, techniques, and real attack studies against AI."
+  },
+  {
+    "id": "hk-dpo-ethical-ai",
+    "name": "HK DPO Ethical AI Framework",
+    "url": "https://www.digitalpolicy.gov.hk/en/our_work/data_governance/policies_standards/ethical_ai_framework/",
+    "category": "Rules & Regulators",
+    "type": "Official guidance",
+    "region": "Hong Kong",
+    "level": "Beginner",
+    "blurb": "Twelve ethical principles and impact templates from Hong Kong's DPO."
+  },
+  {
+    "id": "hkma-genai",
+    "name": "HKMA GenAI Consumer Circular",
+    "url": "https://www.hkma.gov.hk/media/eng/doc/key-information/guidelines-and-circular/2024/20240819e1.pdf",
+    "category": "Rules & Regulators",
+    "type": "Official guidance",
+    "region": "Hong Kong",
+    "level": "Intermediate",
+    "blurb": "Hong Kong Monetary Authority rules for bank GenAI consumer protection."
+  },
+  {
+    "id": "partnership-on-ai",
+    "name": "Partnership on AI",
+    "url": "https://partnershiponai.org/",
+    "category": "Safety & Security",
+    "type": "Guidance",
+    "region": "Global",
+    "level": "Beginner",
+    "blurb": "Multi-stakeholder best practices for foundation models and synthetic media."
+  },
+  {
+    "id": "ai-gov-library",
+    "name": "AI Governance Library",
+    "url": "https://aigovlibrary.com/",
+    "category": "Learn",
+    "type": "Guide",
+    "region": "Global",
+    "level": "Beginner",
+    "blurb": "Practitioner directory of compliance tools, frameworks, and audit guides."
   }
 ]

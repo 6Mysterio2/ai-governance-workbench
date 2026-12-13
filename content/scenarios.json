@@ -2,72 +2,411 @@
   {
     "id": "eu-hiring-screener",
     "title": "EU Automated CV & Candidate Screener",
-    "badge": "High-Risk AI",
+    "badges": [
+      "High-risk"
+    ],
     "jurisdiction": "European Union",
     "domain": "Employment & HR",
-    "system_type": "Predictive + LLM Screening Tool",
-    "summary": "A European tech firm deploys an AI platform to parse resumes, rank applicants, and filter out the bottom 60% of candidates automatically before a recruiter ever looks at them.",
-    "details": "The vendor trains the model on 10 years of historical hiring data. The company plans to roll it out across offices in Germany and France next month, with HR staff approving the top shortlist.",
-    "key_risks": [
-      "Historical gender/age bias amplified at scale",
-      "Automation bias by HR reviewers rubber-stamping scores",
-      "Lack of transparency to rejected job applicants"
+    "summary": "Your European tech firm plans to buy and run a vendor AI platform that parses resumes, ranks applicants, and filters out the bottom 60% automatically across Germany and France before recruiters review shortlists.",
+    "details": "The SaaS vendor trained the scoring model on 10 years of historical hiring outcomes. Your HR team configures job criteria and relies on staff to review only the top 40% of applicants.",
+    "suggested_frameworks": [
+      "EU AI Act",
+      "NIST AI RMF 1.0"
     ],
-    "suggested_frameworks": ["EU AI Act", "NIST AI RMF 1.0"],
-    "rag_query": "EU AI Act Annex III high-risk AI systems employment recruitment selection of job applicants Article 6 Article 10 data governance Article 14 human oversight NIST AI RMF"
+    "step1": {
+      "risk_tier": "High-risk",
+      "role": "Deployer",
+      "rationale": "Filtering and evaluating job candidates sits squarely under EU AI Act Annex III, Point 4(a) as a High-risk employment use case. Because your firm licenses and operates a vendor tool under its own authority rather than developing it for market, your organization is the Deployer.",
+      "clause_ids": [
+        "eu-aia-annex3-4",
+        "eu-aia-art6-23"
+      ]
+    },
+    "step2": {
+      "items": [
+        {
+          "id": "hire-workers",
+          "label": "Inform workers and staff representatives before deploying high-risk AI in HR/workplace workflows",
+          "applies": true,
+          "clause_id": "eu-aia-art26-7",
+          "reason": "Article 26(7) obligates employers using high-risk workplace systems to notify affected staff and representatives beforehand."
+        },
+        {
+          "id": "hire-oversight",
+          "label": "Assign trained human overseers equipped to counter automation bias and override AI scores",
+          "applies": true,
+          "clause_id": "eu-aia-art14-14b",
+          "reason": "Article 14 requires effective human oversight designed against automation bias rather than rubber-stamping vendor scores."
+        },
+        {
+          "id": "hire-data",
+          "label": "Verify vendor training datasets and input data for representativeness and historical bias",
+          "applies": true,
+          "clause_id": "eu-aia-art10-23",
+          "reason": "10 years of past hiring data risks scaling historical bias; Article 10 mandates representative, bias-checked datasets."
+        },
+        {
+          "id": "hire-gpai",
+          "label": "Notify the EU AI Office within two weeks for exceeding the 10²⁵ FLOPs training cutoff",
+          "applies": false,
+          "reason": "The 10²⁵ FLOPs rule in Articles 51–52 applies to frontier foundation model providers, not HR software deployers."
+        },
+        {
+          "id": "hire-watermark",
+          "label": "Mark every rejected CV ranking with machine-readable deepfake watermarks under Article 50",
+          "applies": false,
+          "reason": "Article 50(2) watermarking applies to synthetic media/text outputs, not candidate ranking decisions."
+        }
+      ]
+    },
+    "step3_controls": [
+      "Audit historical pass rates across gender, age, and nationality groups before launch.",
+      "Require structured human review of borderline rejections instead of auto-discarding the bottom 60%.",
+      "Send plain-language AI screening notices and review appeal channels to candidates.",
+      "Confirm vendor instructions for use, bias documentation, and 6-month log retention."
+    ]
   },
   {
     "id": "hk-bank-genai",
     "title": "Hong Kong Bank GenAI Customer Chatbot",
-    "badge": "Privacy & GenAI",
-    "jurisdiction": "Hong Kong / APAC",
-    "domain": "Financial Services & Consumer Support",
-    "system_type": "Third-Party LLM + Internal RAG",
-    "summary": "A retail bank in Hong Kong integrates a third-party Generative AI model with its customer FAQ and account-policy database to answer credit card and mortgage questions 24/7.",
-    "details": "Customers can type free-text questions that sometimes include personal details (HKID numbers, salary figures). The bank wants to ensure the bot doesn't hallucinate interest rates, leak customer data to the third-party vendor, or mislead users into thinking they are speaking with a human advisor.",
-    "key_risks": [
-      "Confabulation / hallucinated financial terms",
-      "Personal data leakage via prompts or vendor logging",
-      "Lack of user disclosure that they are chatting with AI",
-      "Prompt injection via customer inputs"
+    "badges": [
+      "Transparency",
+      "Privacy"
     ],
-    "suggested_frameworks": ["HK PCPD Model Framework", "NIST AI 600-1", "Singapore IMDA GenAI", "EU AI Act"],
-    "rag_query": "HK PCPD personal data protection procuring customising third-party AI model NIST AI 600-1 confabulation data privacy information security EU AI Act Article 50 chatbot transparency"
+    "jurisdiction": "Hong Kong / APAC",
+    "domain": "Financial Services",
+    "summary": "Your retail bank in Hong Kong integrates a third-party generative AI model with its FAQ and mortgage policy knowledge base to answer customer questions 24/7 (without automating credit approvals or pricing).",
+    "details": "Customers can enter free-text questions that sometimes include HKID numbers or salaries. Your team must stop hallucinated interest rates, lock down vendor data logging, defend against prompt injection, and clearly disclose AI interaction.",
+    "suggested_frameworks": [
+      "EU AI Act",
+      "HK PCPD Model Framework",
+      "NIST AI 600-1",
+      "Singapore IMDA"
+    ],
+    "step1": {
+      "risk_tier": "Transparency",
+      "role": "Deployer",
+      "rationale": "Because the bot answers FAQs rather than making creditworthiness decisions, it sits in the Transparency tier with strict Hong Kong PDPO privacy obligations rather than Annex III credit scoring. Integrating an external model to serve bank customers makes your organization the Deployer.",
+      "clause_ids": [
+        "eu-aia-art50-1",
+        "hk-pcpd-transparency"
+      ]
+    },
+    "step2": {
+      "items": [
+        {
+          "id": "bank-disclose",
+          "label": "Inform customers clearly at first contact that they are interacting with an AI system",
+          "applies": true,
+          "clause_id": "eu-aia-art50-1",
+          "reason": "EU AI Act Article 50(1) and HK PCPD Section 4.1 both require clear, upfront user disclosure."
+        },
+        {
+          "id": "bank-dpa",
+          "label": "Execute vendor data-processor agreements and prevent customer prompts from training third-party models",
+          "applies": true,
+          "clause_id": "hk-pcpd-procurement",
+          "reason": "HK PCPD requires strict processor agreements and PDPO purpose limits for third-party cloud GenAI APIs."
+        },
+        {
+          "id": "bank-grounding",
+          "label": "Ground outputs in verified policy sources and audit citations against confabulation",
+          "applies": true,
+          "clause_id": "nist-600-1-ms25",
+          "reason": "NIST AI 600-1 MEASURE 2.5 recommends citation verification and grounded retrieval corpora to limit false financial claims."
+        },
+        {
+          "id": "bank-security",
+          "label": "Deploy prompt input moderation and security-by-design filters against injection attacks",
+          "applies": true,
+          "clause_id": "sg-imda-security",
+          "reason": "Singapore IMDA Dimension 6 flags input moderation and SDLC security-by-design for conversational GenAI."
+        },
+        {
+          "id": "bank-ban",
+          "label": "Withdraw the entire chatbot immediately as an Article 5 prohibited social-scoring system",
+          "applies": false,
+          "reason": "Support chatbots are lawful when transparent and secured; Article 5 bans social scoring and manipulative harms."
+        }
+      ]
+    },
+    "step3_controls": [
+      "Show a persistent 'AI Assistant' disclosure notice before the customer's first prompt.",
+      "Redact HKID numbers and account identifiers automatically before prompts leave bank infrastructure.",
+      "Bind responses to verified mortgage policy passages with strict refusal when evidence is absent.",
+      "Lock zero-retention vendor API contracts and isolate the bot from internal account actions."
+    ]
   },
   {
     "id": "frontier-compute-run",
-    "title": "Frontier Model Training Run (>10^25 FLOPs)",
-    "badge": "Systemic Risk",
-    "jurisdiction": "Global / EU Market",
-    "domain": "Foundation Model Development",
-    "system_type": "General-Purpose AI (GPAI)",
-    "summary": "An AI lab trains a new multimodal general-purpose foundation model using over 10^25 floating-point operations (FLOPs) and plans to release it commercially and via API across global markets, including the EU.",
-    "details": "Internal tests show strong autonomous coding and persuasion capabilities. The security team is concerned about protecting model weights from theft, running pre-release red-teaming evaluations, and reporting serious incidents.",
-    "key_risks": [
-      "Dual-use cyber or CBRN misuse potential",
-      "Model weight theft / inadequate InfoSec",
-      "Insufficient pre-deployment capability evaluations",
-      "Unreported downstream safety incidents"
+    "title": "Frontier Model Training Run (>10²⁵ FLOPs)",
+    "badges": [
+      "Systemic"
     ],
-    "suggested_frameworks": ["EU AI Act (GPAI)", "NIST AI 600-1", "Singapore IMDA GenAI"],
-    "rag_query": "EU AI Act general-purpose AI model systemic risk 10^25 FLOPs Article 51 Article 55 model evaluations cybersecurity serious incidents NIST AI 600-1 information security"
+    "jurisdiction": "Global / EU Market",
+    "domain": "Foundation Model Lab",
+    "summary": "Your AI lab trains a new multimodal general-purpose foundation model using over 10²⁵ FLOPs and prepares to release it commercially via API and enterprise licensing across global markets, including the EU.",
+    "details": "Internal safety tests reveal strong autonomous coding and persuasive capabilities. Security and governance leads must protect model weights from theft, complete pre-release adversarial evaluations, mitigate systemic risks, and formalize incident reporting.",
+    "suggested_frameworks": [
+      "EU AI Act",
+      "NIST AI 600-1",
+      "Singapore IMDA"
+    ],
+    "step1": {
+      "risk_tier": "GPAI systemic risk",
+      "role": "Provider",
+      "rationale": "Under EU AI Act Article 51(2), cumulative training compute exceeding 10²⁵ FLOPs creates a presumption of systemic risk for a GPAI model. Your lab develops the foundation model and places it on the market under its own brand, making you the Provider.",
+      "clause_ids": [
+        "eu-aia-art51-12",
+        "eu-aia-art55-1"
+      ]
+    },
+    "step2": {
+      "items": [
+        {
+          "id": "front-eval",
+          "label": "Conduct adversarial model testing, mitigate Union-level systemic risks, and report serious incidents",
+          "applies": true,
+          "clause_id": "eu-aia-art55-1",
+          "reason": "Article 55(1) mandates adversarial testing, systemic risk mitigation, cybersecurity, and incident reporting for systemic-risk GPAI."
+        },
+        {
+          "id": "front-infosec",
+          "label": "Harden model weights, training code, and dependencies against theft and offensive abuse",
+          "applies": true,
+          "clause_id": "nist-600-1-ms27",
+          "reason": "NIST AI 600-1 MEASURE 2.7 targets weight confidentiality, dependency security, and cyber/prompt red-teaming."
+        },
+        {
+          "id": "front-audit",
+          "label": "Engage qualified third-party testers with common evaluation benchmarks prior to broad release",
+          "applies": true,
+          "clause_id": "sg-imda-testing",
+          "reason": "Singapore IMDA Dimension 5 highlights independent external testing alongside internal safety evaluations."
+        },
+        {
+          "id": "front-bug",
+          "label": "Operate proactive safety vulnerability disclosure channels alongside post-release monitoring",
+          "applies": true,
+          "clause_id": "sg-imda-incident",
+          "reason": "IMDA Dimension 4 pairs clear vulnerability reporting windows with continuous monitoring to catch emergent failures."
+        },
+        {
+          "id": "front-hr",
+          "label": "Obtain warehouse worker-representative consultation under Annex III Employment Point 4",
+          "applies": false,
+          "reason": "Article 26(7) binds employer deployers of workplace High-risk AI, not upstream foundation model labs."
+        }
+      ]
+    },
+    "step3_controls": [
+      "Notify the EU AI Office within two weeks of reaching the 10²⁵ FLOPs training threshold.",
+      "Run independent pre-deployment red-teaming for cyber offense, CBRN uplift, and autonomy.",
+      "Enforce air-gapped or hardware-enclave controls and strict access tiers around model weights.",
+      "Publish model documentation, acceptable-use terms, and training-data content summaries."
+    ]
   },
   {
     "id": "public-emotion-camera",
-    "title": "Workplace & Retail Emotion Recognition AI",
-    "badge": "Prohibited / Red Line",
-    "jurisdiction": "EU & Cross-Border",
-    "domain": "Biometrics & Workplace Monitoring",
-    "system_type": "Real-Time Computer Vision",
-    "summary": "A logistics company wants to install smart cameras in its warehouse and break areas to infer employee emotions, stress levels, and engagement in real time.",
-    "details": "Management argues the goal is workplace safety and productivity scoring. Video feeds are analyzed continuously and linked to shift performance reviews.",
-    "key_risks": [
-      "Intrusive biometric surveillance & dignity harm",
-      "Unscientific emotion inference across cultures",
-      "Potential outright legal prohibition in the EU",
-      "Sensitive personal data collection without meaningful consent"
+    "title": "Workplace Emotion Recognition Cameras",
+    "badges": [
+      "Prohibited",
+      "Privacy"
     ],
-    "suggested_frameworks": ["EU AI Act (Art. 5)", "HK PCPD Model Framework"],
-    "rag_query": "EU AI Act Article 5 prohibited AI practices emotion recognition workplace biometric categorisation HK PCPD personal data human oversight"
+    "jurisdiction": "EU & Cross-Border",
+    "domain": "Biometrics & Workplace",
+    "summary": "Your logistics company plans to install smart cameras in warehouse aisles and break areas to infer employee stress, mood, and engagement continuously in real time.",
+    "details": "Management argues the goal is workplace safety and productivity scoring, linking camera mood analytics to shift performance reviews. Workers have no meaningful ability to opt out.",
+    "suggested_frameworks": [
+      "EU AI Act",
+      "HK PCPD Model Framework"
+    ],
+    "step1": {
+      "risk_tier": "Prohibited",
+      "role": "Deployer",
+      "rationale": "EU AI Act Article 5(1)(f) bans deploying AI systems that infer emotions in workplaces except strictly for medical or safety reasons—and linking scores to productivity reviews violates that boundary. As the employer installing cameras over staff, your company is the Deployer.",
+      "clause_ids": [
+        "eu-aia-art5-1f",
+        "hk-pcpd-dataprep"
+      ]
+    },
+    "step2": {
+      "items": [
+        {
+          "id": "emo-ban",
+          "label": "Halt workplace emotion-inference deployment in the EU under Article 5 red-line bans",
+          "applies": true,
+          "clause_id": "eu-aia-art5-1f",
+          "reason": "Emotion inference for employee engagement and performance scoring is prohibited outright in the EU."
+        },
+        {
+          "id": "emo-pdpo",
+          "label": "Apply HK PCPD data minimisation and PDPO purpose limits to block excessive biometric surveillance",
+          "applies": true,
+          "clause_id": "hk-pcpd-dataprep",
+          "reason": "Under HK PCPD / PDPO principles, continuous workplace emotion capture is excessive and lacks valid consent."
+        },
+        {
+          "id": "emo-human",
+          "label": "Legalize the cameras simply by putting a shift supervisor 'in the loop' to review mood scores",
+          "applies": false,
+          "reason": "Human oversight cannot legitimize an Article 5 prohibited AI practice; the deployment itself is unlawful."
+        },
+        {
+          "id": "emo-minimal",
+          "label": "Classify the cameras as Minimal risk because they use standard computer-vision hardware",
+          "applies": false,
+          "reason": "Risk tiers depend on use and rights impact—workplace emotion recognition is Prohibited, never Minimal risk."
+        },
+        {
+          "id": "emo-register",
+          "label": "Register the cameras in the Article 49 EU High-risk database and proceed as scheduled",
+          "applies": false,
+          "reason": "Article 49 registration only applies to permissible Annex III High-risk systems, not banned Article 5 uses."
+        }
+      ]
+    },
+    "step3_controls": [
+      "Stop the camera project immediately and add workplace emotion inference to a prohibited-use list.",
+      "Use non-biometric ergonomic checks or anonymous safety feedback for genuine safety goals.",
+      "Audit workplace monitoring proposals with Legal and Data Protection Officers before procurement.",
+      "Consult worker representatives early on any shop-floor technology changes."
+    ]
+  },
+  {
+    "id": "hk-insurer-claims",
+    "title": "Hong Kong Insurer Health Claims & Risk Triage",
+    "badges": [
+      "High-risk",
+      "Privacy"
+    ],
+    "jurisdiction": "Hong Kong & EU Expat Coverage",
+    "domain": "Insurance & Health Data",
+    "summary": "Your Hong Kong health insurer builds an in-house ML model to score policyholder claim risk, flag costly medical cases, and adjust health coverage tiers across domestic and EU expat policies.",
+    "details": "The internal data science team trains the model on medical diagnoses, hospital billing codes, and demographic features. Leadership wants automatic payouts for low-risk claims and escalation flags for claims adjusters.",
+    "suggested_frameworks": [
+      "EU AI Act",
+      "HK PCPD Model Framework"
+    ],
+    "step1": {
+      "risk_tier": "High-risk",
+      "role": "Provider",
+      "rationale": "Risk assessment and pricing in life and health insurance sits explicitly in EU AI Act Annex III, Point 5(c) and also demands strict high-risk oversight under HK PCPD principles given sensitive medical data. Building and putting this proprietary model into service makes your insurer the Provider (alongside operating it).",
+      "clause_ids": [
+        "eu-aia-annex3-5",
+        "hk-pcpd-oversight"
+      ]
+    },
+    "step2": {
+      "items": [
+        {
+          "id": "ins-rms",
+          "label": "Maintain a continuous lifecycle risk management process with defined pre-deployment test metrics",
+          "applies": true,
+          "clause_id": "eu-aia-art9-12",
+          "reason": "High-risk insurance systems require ongoing Article 9 risk identification, testing, and periodic updates."
+        },
+        {
+          "id": "ins-hitl",
+          "label": "Keep human claims adjusters in the loop with real authority over adverse coverage decisions",
+          "applies": true,
+          "clause_id": "hk-pcpd-oversight",
+          "reason": "HK PCPD Section 2.2 expects high-risk decisions affecting individuals to stay human-in-the-loop."
+        },
+        {
+          "id": "ins-data",
+          "label": "Audit medical and demographic datasets for errors, completeness, and discriminatory proxy bias",
+          "applies": true,
+          "clause_id": "eu-aia-art10-23",
+          "reason": "Article 10 and PDPO quality principles require representative, error-checked training and test data."
+        },
+        {
+          "id": "ins-oss",
+          "label": "Use an open-source base library to qualify for full Article 2(12) exemption from high-risk duties",
+          "applies": false,
+          "reason": "Article 2(12) explicitly excludes High-risk AI systems from the free and open-source exemption."
+        },
+        {
+          "id": "ins-wait",
+          "label": "Defer bias and privacy assessments until customers complain, because Hong Kong lacks EU law",
+          "applies": false,
+          "reason": "Hong Kong PDPO legally protects sensitive health data, and EU expat policies trigger EU territorial scope."
+        }
+      ]
+    },
+    "step3_controls": [
+      "Require human claims-adjuster review and plain-language explanations for any denied or reduced claim.",
+      "Minimize protected health fields and pseudonymize identifiers before model training.",
+      "Test claim-flagging rates across age, sex, and condition subgroups prior to release.",
+      "Preserve full decision logs and clear policyholder appeal workflows."
+    ]
+  },
+  {
+    "id": "internal-shadow-genai",
+    "title": "Internal Employee GenAI Copilot (Shadow AI)",
+    "badges": [
+      "Minimal",
+      "Privacy"
+    ],
+    "jurisdiction": "Global Enterprise",
+    "domain": "Internal Productivity",
+    "summary": "After finding employees pasting client contracts into public consumer chatbots, your company deploys a licensed enterprise GenAI copilot strictly for internal email drafting, summarization, and code assistance.",
+    "details": "The tool is never used for hiring, credit scoring, or customer-facing outputs. InfoSec and Privacy teams still want rules against uploading sensitive PII, vendor data-training clauses, and source links for internal policy search.",
+    "suggested_frameworks": [
+      "HK PCPD Model Framework",
+      "NIST AI 600-1"
+    ],
+    "step1": {
+      "risk_tier": "Minimal",
+      "role": "Deployer",
+      "rationale": "Internal drafting, summarization, and coding tools fall outside EU Prohibited and High-risk Annex III tiers (Minimal AI-risk tier), even though strict data-privacy and acceptable-use controls still apply under PDPO and NIST GenAI guidance. Licensing and rolling out an external tool for staff makes your company the Deployer.",
+      "clause_ids": [
+        "hk-pcpd-internal",
+        "nist-600-1-gv610"
+      ]
+    },
+    "step2": {
+      "items": [
+        {
+          "id": "shd-aup",
+          "label": "Update acceptable-use policies covering consumer, proprietary, and open-source GenAI tools",
+          "applies": true,
+          "clause_id": "nist-600-1-gv610",
+          "reason": "NIST AI 600-1 GV-6.1-010 recommends explicit AUP rules across proprietary, open-source, and third-party GenAI."
+        },
+        {
+          "id": "shd-trace",
+          "label": "Provide source traceability links when customizing the copilot over internal company data",
+          "applies": true,
+          "clause_id": "hk-pcpd-internal",
+          "reason": "HK PCPD Para. 59 recommends source-tracing options for internal employee AI tools so staff verify accuracy."
+        },
+        {
+          "id": "shd-dpa",
+          "label": "Enforce vendor data-processor agreements and zero-training retention before connecting internal docs",
+          "applies": true,
+          "clause_id": "hk-pcpd-procurement",
+          "reason": "HK PCPD Section 1.2 requires processor agreements whenever enterprise AI runs on third-party cloud APIs."
+        },
+        {
+          "id": "shd-ce",
+          "label": "Complete EU Annex III conformity assessment and CE marking for an internal email assistant",
+          "applies": false,
+          "reason": "Internal productivity assistants outside biometric, HR, credit, or safety domains are not Annex III High-risk."
+        },
+        {
+          "id": "shd-art73",
+          "label": "Report every minor hallucinated email draft within 15 days under Article 73 serious-incident law",
+          "applies": false,
+          "reason": "Article 73 applies to High-risk AI malfunctions causing death, health harm, critical disruptions, or rights breaches."
+        }
+      ]
+    },
+    "step3_controls": [
+      "Block unsanctioned public LLM uploads via DLP controls while providing a zero-retention copilot.",
+      "Show clickable source citations on internal knowledge-base answers so staff verify facts.",
+      "Train staff on AI literacy, prompt confidentiality, and human verification before external use.",
+      "Audit connector permissions so the copilot respects existing document access controls."
+    ]
   }
 ]

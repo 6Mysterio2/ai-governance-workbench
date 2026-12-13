@@ -1,39 +1,30 @@
 """
-Structure-aware PDF ingestion pipeline for the AI Policy & Governance RAG app.
+Offline PDF clause-extraction authoring helper for AI Governance Workbench.
 
-Reads all PDFs in `docs/`, parses line-by-line to detect Articles, Chapters,
+Reads policy PDFs placed in `docs/`, splits text along Articles, Chapters,
 Annexes, NIST Functions (GOVERN/MAP/MEASURE/MANAGE), Dimensions, and Section
-titles, attaches rich metadata (document, section, page number, jurisdiction),
-and builds:
-  1. A local ChromaDB vector index using `BAAI/bge-small-en-v1.5`
-  2. A serialized `data/chunks.json` file for fast BM25 keyword search
+titles, and saves structured excerpts to `tools/chunks.json` for curating
+verbatim quotes into `content/clauses.json`.
 
 Usage:
-  python backend/ingest.py
-  python backend/ingest.py --target-words 340 --overlap-words 45
+  python tools/ingest.py
+  python tools/ingest.py --target-words 340 --overlap-words 45
 """
 
 from __future__ import annotations
 
 import argparse
 import json
-import os
 import re
 from pathlib import Path
 from typing import Dict, List, Tuple
 
-import chromadb
 import pymupdf
-from sentence_transformers import SentenceTransformer
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DOCS_DIR = BASE_DIR / "docs"
-DATA_DIR = BASE_DIR / "data"
-CHROMA_DIR = DATA_DIR / "chroma_db"
-CHUNKS_PATH = DATA_DIR / "chunks.json"
-
-EMBEDDING_MODEL_NAME = "BAAI/bge-small-en-v1.5"
-COLLECTION_NAME = "policy_clauses"
+TOOLS_DIR = Path(__file__).resolve().parent
+CHUNKS_PATH = TOOLS_DIR / "chunks.json"
 
 # Friendly metadata mapped by filename stem
 DOC_METADATA_MAP: Dict[str, Dict[str, str]] = {
@@ -358,18 +349,9 @@ def build_chunks_for_pdf(
     return chunks
 
 
-def load_embedder() -> SentenceTransformer:
-    try:
-        os.environ.setdefault("HF_HUB_OFFLINE", "1")
-        return SentenceTransformer(EMBEDDING_MODEL_NAME, local_files_only=True)
-    except Exception:
-        os.environ["HF_HUB_OFFLINE"] = "0"
-        return SentenceTransformer(EMBEDDING_MODEL_NAME)
-
-
 def ingest_all(target_words: int = 340, overlap_words: int = 45) -> None:
-    """Ingest all PDFs in `docs/` into ChromaDB and `data/chunks.json`."""
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    """Parse all PDFs in `docs/` into `tools/chunks.json`."""
+    TOOLS_DIR.mkdir(parents=True, exist_ok=True)
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
 
     pdf_files = sorted(DOCS_DIR.glob("*.pdf"))
@@ -391,57 +373,9 @@ def ingest_all(target_words: int = 340, overlap_words: int = 45) -> None:
         json.dump(all_chunks, f, ensure_ascii=False, indent=2)
     print(f"Saved chunks metadata to {CHUNKS_PATH}")
 
-    print(f"Loading local embedding model ({EMBEDDING_MODEL_NAME})...")
-    embedder = load_embedder()
-
-    texts = [c["text"] for c in all_chunks]
-    print("Computing embeddings locally...")
-    embeddings = embedder.encode(
-        texts,
-        batch_size=32,
-        show_progress_bar=True,
-        normalize_embeddings=True,
-    )
-
-    client = chromadb.PersistentClient(path=str(CHROMA_DIR))
-    try:
-        client.delete_collection(COLLECTION_NAME)
-    except Exception:
-        pass
-
-    collection = client.create_collection(
-        name=COLLECTION_NAME,
-        metadata={"hnsw:space": "cosine"},
-    )
-
-    batch_size = 200
-    for start in range(0, len(all_chunks), batch_size):
-        end = start + batch_size
-        batch = all_chunks[start:end]
-        collection.add(
-            ids=[c["chunk_id"] for c in batch],
-            documents=[c["text"] for c in batch],
-            embeddings=[e.tolist() for e in embeddings[start:end]],
-            metadatas=[
-                {
-                    "doc_id": c["doc_id"],
-                    "doc_name": c["doc_name"],
-                    "short_name": c["short_name"],
-                    "jurisdiction": c["jurisdiction"],
-                    "section": c["section"],
-                    "page": c["page"],
-                    "page_end": c["page_end"],
-                    "word_count": c["word_count"],
-                }
-                for c in batch
-            ],
-        )
-
-    print(f"Indexed {collection.count()} chunks into ChromaDB at {CHROMA_DIR}")
-
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Ingest AI policy PDFs into local RAG store.")
+    parser = argparse.ArgumentParser(description="Extract policy PDF chunks for offline curation.")
     parser.add_argument("--target-words", type=int, default=340, help="Target words per chunk")
     parser.add_argument("--overlap-words", type=int, default=45, help="Word overlap within sections")
     args = parser.parse_args()
