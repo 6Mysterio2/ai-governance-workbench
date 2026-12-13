@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Governance Course Guide — Policy RAG Workbench</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body data-page="guide">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark">AI</span>
+        <span>AI Governance Workbench</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="/" class="nav-link active">Course Guide</a>
+        <a href="/simulator" class="nav-link">Scenario Simulator</a>
+        <a href="/resources" class="nav-link">AI Resource Hub</a>
+      </nav>
+      <div id="statusPill" class="status-pill">
+        <span class="status-dot"></span>
+        <span>Checking RAG &amp; Ollama...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <span class="eyebrow">Guided Learning + Local RAG</span>
+          <h1>AI Governance Course Guide</h1>
+          <p>
+            Learn AI governance step by step—starting from technical AI risks (compute scaling,
+            hallucinations, data leakage, automation bias) and connecting each concept directly to
+            real clauses from major global policies with exact citations.
+          </p>
+          <div id="corpusBadges" class="corpus-strip"></div>
+        </div>
+        <div class="progress-box">
+          <div class="progress-label">
+            <span>Study Progress</span>
+            <span id="progressText">0 / 6 studied</span>
+          </div>
+          <div class="progress-track">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="workbench-grid">
+      <!-- Left: Structured 6-Module Curriculum -->
+      <section aria-label="Course Modules">
+        <div id="moduleJump" class="module-jump"></div>
+        <div id="modulesContainer">
+          <div class="empty-state">Loading AI governance curriculum...</div>
+        </div>
+      </section>
+
+      <!-- Right: Sticky "Inspect the Law" RAG Sidekick -->
+      <aside class="sidekick-panel" id="sidekickPanel" aria-label="Inspect the Law RAG Sidekick">
+        <div class="sidekick-header">
+          <h3>Inspect the Law (RAG Sidekick)</h3>
+          <button type="button" id="toggleInspectorBtn" class="btn btn-ghost">
+            Retrieval Inspector: Off
+          </button>
+        </div>
+        <p style="margin: 0 0 10px; font-size: 0.84rem; color: var(--ink-muted);">
+          Click any <strong>Inspect</strong> question in a module—or type your own—to retrieve
+          clauses and verify grounded citations. Unanswerable questions trigger strict refusal.
+        </p>
+
+        <div id="docFiltersGuide" class="doc-filters" aria-label="Filter policy documents"></div>
+
+        <form id="askForm" class="query-form">
+          <textarea
+            id="questionInput"
+            rows="3"
+            placeholder="Ask about a clause, risk tier, or threshold (e.g., What does Article 5 prohibit?)"
+          ></textarea>
+          <div class="btn-row">
+            <button type="submit" id="askSubmitBtn" class="btn btn-primary">
+              Ask Grounded RAG
+            </button>
+            <button type="button" id="searchOnlyBtn" class="btn btn-secondary">
+              Search Clauses Only
+            </button>
+            <button type="button" id="trapQuestionBtn" class="btn btn-ghost">
+              Test Refusal Guardrail
+            </button>
+          </div>
+        </form>
+
+        <div id="askOutput">
+          <div class="empty-state" style="margin-top: 16px;">
+            Select a module prompt on the left or ask a policy question above to inspect exact citations.
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

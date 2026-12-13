@@ -1,0 +1,302 @@
+[
+  {
+    "id": "m1-compute-and-risk",
+    "number": 1,
+    "title": "Why AI Needs Governance: Compute, Scaling & the Risk Landscape",
+    "subtitle": "From narrow tools to general-purpose systems — why physical compute and risk tiers matter.",
+    "inspired_by": ["Epoch AI", "BlueDot Impact"],
+    "estimated_minutes": 6,
+    "ai_risk_intro": "Traditional software only does what a programmer explicitly writes. Modern AI learns patterns from massive datasets and huge amounts of computing power (measured in FLOPs — floating-point operations). As Epoch AI tracks, training compute for frontier models has grown exponentially, producing general-purpose models whose capabilities can jump unexpectedly and affect millions of people at once. AI governance splits these challenges into two connected buckets: (1) Present & Systemic Harms (bias, privacy leaks, hallucinations, fraud) and (2) Frontier & Catastrophic Risks (autonomous cyberattacks, CBRN misuse, loss of control, and safety corners cut under intense competitive races).",
+    "key_concepts": [
+      {
+        "term": "Training Compute (FLOPs)",
+        "plain_english": "Total math operations used to train a model. Regulators use compute thresholds because hardware is physical, countable, and harder to hide than software code."
+      },
+      {
+        "term": "General-Purpose AI (GPAI)",
+        "plain_english": "A foundation model capable of doing many tasks (coding, writing, reasoning) and serving as the upstream base for thousands of downstream apps."
+      },
+      {
+        "term": "Present vs. Frontier Risks",
+        "plain_english": "Present risks happen today (unfair hiring, wrong medical advice, leaked PII). Frontier risks emerge as models scale toward autonomous, high-consequence capabilities."
+      },
+      {
+        "term": "Risk-Based Regulation",
+        "plain_english": "Instead of regulating the math itself, rules scale with how dangerous the use case or model capability is."
+      }
+    ],
+    "policy_context": [
+      {
+        "framework": "EU AI Act",
+        "summary": "Classifies General-Purpose AI (GPAI) models trained with more than 10^25 FLOPs as carrying potential 'systemic risk', triggering stricter evaluation and reporting duties alongside four application risk tiers.",
+        "reference_hint": "Chapter V (Articles 51–55) & Risk Tiers"
+      },
+      {
+        "framework": "NIST AI RMF 1.0 & AI 600-1",
+        "summary": "Frames AI risk sociotechnically—meaning risk depends on both the model's technical behavior and the real-world context where people deploy it, including Value Chain and CBRN/Cyber risks in GenAI.",
+        "reference_hint": "AI RMF Section 1–2 & AI 600-1 Section 2"
+      },
+      {
+        "framework": "Singapore IMDA GenAI Framework",
+        "summary": "Recognizes that Generative AI introduces new systemic risks (hallucinations, scale, upstream-downstream shared responsibility) compared to traditional predictive AI.",
+        "reference_hint": "Introduction & Dimension 1 (Accountability)"
+      }
+    ],
+    "inspect_questions": [
+      "How does the EU AI Act define systemic risk for general-purpose AI models, including the FLOPs threshold?",
+      "What generative AI risks are highlighted in NIST AI 600-1?",
+      "How does Singapore IMDA describe shared responsibility across the AI ecosystem?"
+    ],
+    "takeaway": "Good AI governance starts with the risk surface, not hype: map what could go wrong (present harm vs. systemic capability) and match oversight to the stakes."
+  },
+  {
+    "id": "m2-risk-classification",
+    "number": 2,
+    "title": "Risk Classification & Regulatory Toolkits",
+    "subtitle": "Comparing binding legal tiers (EU) with operational risk management frameworks (NIST & APAC).",
+    "inspired_by": ["BlueDot Impact", "Emerging Tech Policy"],
+    "estimated_minutes": 7,
+    "ai_risk_intro": "Not every AI system poses the same danger. A spam filter making a mistake is annoying; an AI rejecting a loan, misdiagnosing cancer, or running real-time public facial recognition can violate fundamental rights or safety. Policymakers face a tough design choice: write strict, legally binding red lines (which can lag fast-moving tech), or publish flexible, voluntary risk frameworks (which adapt quickly but lack legal teeth).",
+    "key_concepts": [
+      {
+        "term": "Prohibited / Unacceptable Risk",
+        "plain_english": "Uses considered incompatible with human rights—such as social scoring, manipulative subliminal systems, or workplace emotion recognition—and banned outright."
+      },
+      {
+        "term": "High-Risk AI Systems",
+        "plain_english": "Allowed, but subject to strict duties: risk management, data quality, logging, transparency, and human oversight (e.g., hiring, credit scoring, biometric ID, critical infrastructure)."
+      },
+      {
+        "term": "NIST Govern–Map–Measure–Manage",
+        "plain_english": "A continuous 4-function lifecycle: set culture & roles (Govern), understand context & harms (Map), test & quantify risk (Measure), and mitigate & monitor (Manage)."
+      },
+      {
+        "term": "Binding Law vs. Voluntary Framework",
+        "plain_english": "The EU AI Act enforces compliance with heavy fines; NIST AI RMF and IMDA MGF guide voluntary best practices and organizational maturity."
+      }
+    ],
+    "policy_context": [
+      {
+        "framework": "EU AI Act",
+        "summary": "Establishes a 4-tier pyramid: Unacceptable (banned under Art. 5), High-Risk (Annex III + strict Articles 8–15 duties), Transparency-risk (Art. 50), and Minimal Risk.",
+        "reference_hint": "Articles 5, 6, 9–15 & Annex III"
+      },
+      {
+        "framework": "NIST AI RMF 1.0",
+        "summary": "Organizes practical risk management into four core functions (GOVERN, MAP, MEASURE, MANAGE) rather than hard legal bans.",
+        "reference_hint": "Core Functions (Part 2)"
+      },
+      {
+        "framework": "HK PCPD Model Framework",
+        "summary": "Tailors governance proportionally to risk level when procuring, implementing, and monitoring AI systems handling personal data in Hong Kong.",
+        "reference_hint": "Risk Assessment & Governance"
+      }
+    ],
+    "inspect_questions": [
+      "What AI practices are prohibited under Article 5 of the EU AI Act?",
+      "What are the four core functions of the NIST AI Risk Management Framework?",
+      "What categories of AI systems are listed as High-Risk in the EU AI Act?"
+    ],
+    "takeaway": "EU law defines *what is allowed or banned*, while NIST and APAC frameworks explain *how an organization builds internal muscle* to manage AI risk every day."
+  },
+  {
+    "id": "m3-data-and-privacy",
+    "number": 3,
+    "title": "Data Governance, Privacy & Model Supply Chains",
+    "subtitle": "Protecting personal data, preventing bias & poisoning, and governing third-party models.",
+    "inspired_by": ["HK PCPD", "Emerging Tech Policy"],
+    "estimated_minutes": 6,
+    "ai_risk_intro": "AI models are shaped by their data—and most organizations today don't train models from scratch; they buy or integrate third-party models via APIs or open weights. That creates major blind spots: personal data scraped or pasted into prompts without consent, biased historical datasets automating discrimination, 'data poisoning' that corrupts outputs, and unclear accountability when a vendor model leaks sensitive records.",
+    "key_concepts": [
+      {
+        "term": "Data Minimization & Purpose Limitation",
+        "plain_english": "Collect and feed AI only the personal data strictly needed for a lawful, clearly explained purpose—don't dump whole customer databases into a prompt or training set."
+      },
+      {
+        "term": "Training Data Bias & Representativeness",
+        "plain_english": "If historical data under-represents or penalizes a group, the AI learns and scales that unfairness automatically."
+      },
+      {
+        "term": "Third-Party / Vendor Supply Chain Risk",
+        "plain_english": "When using an external AI vendor, you are still accountable for verifying how they handle data, logs, sub-processors, and security."
+      },
+      {
+        "term": "Data Poisoning & Leakage",
+        "plain_english": "Attackers can either manipulate training/RAG data to force bad outputs (poisoning) or trick models into repeating memorized sensitive data (leakage)."
+      }
+    ],
+    "policy_context": [
+      {
+        "framework": "HK PCPD Model Framework",
+        "summary": "Provides a concrete 4-area lifecycle guide for organizations procuring and customizing AI: AI strategy & governance, risk assessment & human oversight, customization/implementation of AI models, and stakeholder communication.",
+        "reference_hint": "Sections on Procurement, Data Governance & Customization"
+      },
+      {
+        "framework": "EU AI Act",
+        "summary": "Requires High-Risk AI training, validation, and testing datasets to meet strict quality, relevance, error-checking, and bias-examination standards.",
+        "reference_hint": "Article 10 (Data and Data Governance)"
+      },
+      {
+        "framework": "NIST AI 600-1 & Singapore IMDA",
+        "summary": "Highlights data privacy, copyright/provenance, and third-party supply chain risks specific to foundation models and GenAI fine-tuning or RAG pipelines.",
+        "reference_hint": "NIST AI 600-1 Data Privacy / IMDA Dimension 2 (Data)"
+      }
+    ],
+    "inspect_questions": [
+      "What guidance does the HK PCPD Model Framework give on procuring or customizing AI models with personal data?",
+      "What are the data governance requirements for high-risk AI systems in Article 10 of the EU AI Act?",
+      "How does Singapore IMDA address data quality and data governance for Generative AI?"
+    ],
+    "takeaway": "Using a vendor's AI API doesn't outsource your legal responsibility—you must govern both the personal data going *in* and the supply chain behind the model."
+  },
+  {
+    "id": "m4-transparency-and-evals",
+    "number": 4,
+    "title": "Transparency, Evaluations (Evals) & Grounding",
+    "subtitle": "Why you can't govern what you can't measure — red-teaming, disclosure, and RAG citations.",
+    "inspired_by": ["80,000 Hours", "BlueDot Impact"],
+    "estimated_minutes": 7,
+    "ai_risk_intro": "Generative AI models sound fluent even when they invent facts ('confabulation' or 'hallucination'). Meanwhile, users often cannot tell if they are chatting with a bot, reading synthetic media, or being evaluated by an automated algorithm. Without independent capability evaluations (evals), red-teaming, and honest disclosure, neither regulators nor users know if a system is safe or trustworthy. This is also why Retrieval-Augmented Generation (RAG) with strict citations and refusal is a real governance control—not just a coding trick.",
+    "key_concepts": [
+      {
+        "term": "Capability Evaluations (Evals) & Red-Teaming",
+        "plain_english": "Structured stress-testing before and after deployment to measure accuracy, bias, jailbreak resistance, and dangerous capabilities."
+      },
+      {
+        "term": "Confabulation / Hallucination",
+        "plain_english": "When an LLM generates plausible-sounding false claims or fake legal citations—dangerous in law, banking, and healthcare."
+      },
+      {
+        "term": "RAG Grounding & Abstention",
+        "plain_english": "Forcing the model to retrieve verified source clauses first, cite exact paragraphs, and refuse to answer when evidence is missing."
+      },
+      {
+        "term": "Content Provenance & User Disclosure",
+        "plain_english": "Clearly telling users when they interact with an AI or view AI-generated/deepfake content (e.g., watermarking and metadata)."
+      }
+    ],
+    "policy_context": [
+      {
+        "framework": "NIST AI 600-1 (GenAI Profile)",
+        "summary": "Dedicates explicit risk categories and actions to Confabulation, Information Integrity, and pre-deployment adversarial testing / TEVV (Testing, Evaluation, Verification, Validation).",
+        "reference_hint": "Confabulation & Measure/Manage Actions"
+      },
+      {
+        "framework": "EU AI Act",
+        "summary": "Mandates disclosure when people interact with AI systems (chatbots), synthetic audio/image/video labeling, and clear instructions/documentation for deployers.",
+        "reference_hint": "Article 13 (Transparency) & Article 50 (Transparency Obligations)"
+      },
+      {
+        "framework": "Singapore IMDA GenAI Framework",
+        "summary": "Makes 'Testing and Assurance' and 'Content Provenance' (Dimensions 5 & 7) core pillars, encouraging standardized benchmarks and watermarking.",
+        "reference_hint": "Dimensions 5 & 7"
+      }
+    ],
+    "inspect_questions": [
+      "What transparency obligations does Article 50 of the EU AI Act impose on chatbots and AI-generated content?",
+      "How does NIST AI 600-1 recommend managing confabulation or hallucination risks in Generative AI?",
+      "What does Singapore IMDA say about testing, assurance, and content provenance?"
+    ],
+    "takeaway": "Transparency has two halves: telling users when AI is involved, and proving with real evaluations and grounded citations that the system behaves reliably."
+  },
+  {
+    "id": "m5-compute-and-infosec",
+    "number": 5,
+    "title": "Compute Governance, InfoSec & Frontier Commitments",
+    "subtitle": "Hardware chokepoints, securing model weights, incident reporting, and safety tripwires.",
+    "inspired_by": ["Epoch AI", "80,000 Hours"],
+    "estimated_minutes": 6,
+    "ai_risk_intro": "At the frontier, governing AI isn't only about consumer complaints—it's also about infrastructure security and high-consequence misuse. Training frontier models requires massive clusters of specialized AI chips (compute), which makes hardware and data centers a uniquely verifiable chokepoint. At the same time, if poorly secured model weights are stolen or leaked, safety guardrails can be stripped away permanently—and if labs race without 'tripwires' (Responsible Scaling Policies), dangerous capabilities could deploy before safeguards are ready.",
+    "key_concepts": [
+      {
+        "term": "Compute as a Chokepoint",
+        "plain_english": "Advanced AI chips (GPUs) have concentrated supply chains and huge power footprints, making them easier to monitor and license than software algorithms."
+      },
+      {
+        "term": "Model Weight InfoSec",
+        "plain_english": "Protecting the trained numerical parameters ('weights') of frontier models from nation-state or insider theft so safety controls aren't bypassed."
+      },
+      {
+        "term": "Responsible Scaling Policies (RSPs)",
+        "plain_english": "Commitments by frontier labs that define capability 'tripwires'—halting scaling or deployment until stronger safety and security measures are verified."
+      },
+      {
+        "term": "Serious Incident Reporting",
+        "plain_english": "Mandatory reporting of major malfunctions, breaches, or safety failures so regulators and peers can respond early."
+      }
+    ],
+    "policy_context": [
+      {
+        "framework": "EU AI Act",
+        "summary": "Requires providers of GPAI models with systemic risk to perform model evaluations, assess and mitigate systemic risks, report serious incidents, and ensure adequate cybersecurity protection.",
+        "reference_hint": "Article 55 (Systemic Risk Obligations) & Article 73"
+      },
+      {
+        "framework": "NIST AI 600-1",
+        "summary": "Covers Information Security (protecting model weights, defending against prompt injection/extraction) and CBRN/Offensive Cyber risks.",
+        "reference_hint": "Information Security & Dangerous Capabilities"
+      },
+      {
+        "framework": "Singapore IMDA GenAI Framework",
+        "summary": "Includes dedicated dimensions for 'Incident Reporting' (Dimension 4) and 'Security' (Dimension 6) tailored to GenAI threats.",
+        "reference_hint": "Dimensions 4 & 6"
+      }
+    ],
+    "inspect_questions": [
+      "What obligations apply to providers of general-purpose AI models with systemic risk under Article 55 of the EU AI Act?",
+      "How does NIST AI 600-1 address information security and securing generative AI systems or weights?",
+      "What does Singapore IMDA recommend for incident reporting and GenAI security?"
+    ],
+    "takeaway": "Frontier governance combines physical hardware visibility (compute), cybersecurity for model weights, and pre-agreed safety gates before models scale."
+  },
+  {
+    "id": "m6-oversight-and-debates",
+    "number": 6,
+    "title": "Human Oversight, Accountability & Contested Debates",
+    "subtitle": "Avoiding 'rubber-stamp' oversight, assigning accountability, and open-weights vs. closed debates.",
+    "inspired_by": ["BlueDot Impact", "HK PCPD"],
+    "estimated_minutes": 6,
+    "ai_risk_intro": "Putting a human 'in the loop' sounds reassuring, yet psychology shows humans often suffer from automation bias—blindly trusting confident AI recommendations instead of questioning them. Meanwhile, the field is genuinely divided on major strategic questions: Should powerful model weights be released openly (boosting auditability and competition, but irreversible if dangerous) or kept closed? And how do countries enforce safety without falling behind in geopolitical and commercial races?",
+    "key_concepts": [
+      {
+        "term": "Automation Bias",
+        "plain_english": "The tendency for humans to over-rely on automated AI outputs and rubber-stamp decisions unless trained and empowered with clear override tools."
+      },
+      {
+        "term": "Meaningful Human Oversight",
+        "plain_english": "Giving human reviewers the time, context, interpretability signals, and authority to say 'no' or shut down a failing system."
+      },
+      {
+        "term": "Organizational Accountability",
+        "plain_english": "Naming clear senior owners, AI governance committees, and audit trails rather than letting responsibility vanish between tech teams and legal."
+      },
+      {
+        "term": "Open-Weights vs. Closed Models",
+        "plain_english": "Open weights empower researchers and prevent monopolies, but cannot be 'recalled' once public; closed weights allow access controls and monitoring, but concentrate power."
+      }
+    ],
+    "policy_context": [
+      {
+        "framework": "EU AI Act",
+        "summary": "Mandates human oversight built into high-risk systems by design—explicitly warning against automation bias and requiring a 'stop' button or override capability.",
+        "reference_hint": "Article 14 (Human Oversight) & Open-source exemptions"
+      },
+      {
+        "framework": "HK PCPD Model Framework",
+        "summary": "Emphasizes internal AI governance structures, staff training, clear accountability chains, and human oversight proportional to personal data risk.",
+        "reference_hint": "AI Strategy & Governance / Human Oversight"
+      },
+      {
+        "framework": "Singapore IMDA GenAI Framework",
+        "summary": "Balances accountability across model developers and deployers while encouraging open ecosystem safety R&D and public-good innovation.",
+        "reference_hint": "Dimensions 1, 8 & 9"
+      }
+    ],
+    "inspect_questions": [
+      "What specific requirements does Article 14 of the EU AI Act set for human oversight, including automation bias?",
+      "How does the HK PCPD Model Framework describe AI governance structure and human oversight?",
+      "How does the EU AI Act treat free and open-source AI models or components?"
+    ],
+    "takeaway": "Real accountability means human reviewers have the knowledge and authority to overrule AI—and policymakers continue balancing openness, innovation, and irreversible risk."
+  }
+]

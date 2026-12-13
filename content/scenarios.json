@@ -1,0 +1,73 @@
+[
+  {
+    "id": "eu-hiring-screener",
+    "title": "EU Automated CV & Candidate Screener",
+    "badge": "High-Risk AI",
+    "jurisdiction": "European Union",
+    "domain": "Employment & HR",
+    "system_type": "Predictive + LLM Screening Tool",
+    "summary": "A European tech firm deploys an AI platform to parse resumes, rank applicants, and filter out the bottom 60% of candidates automatically before a recruiter ever looks at them.",
+    "details": "The vendor trains the model on 10 years of historical hiring data. The company plans to roll it out across offices in Germany and France next month, with HR staff approving the top shortlist.",
+    "key_risks": [
+      "Historical gender/age bias amplified at scale",
+      "Automation bias by HR reviewers rubber-stamping scores",
+      "Lack of transparency to rejected job applicants"
+    ],
+    "suggested_frameworks": ["EU AI Act", "NIST AI RMF 1.0"],
+    "rag_query": "EU AI Act Annex III high-risk AI systems employment recruitment selection of job applicants Article 6 Article 10 data governance Article 14 human oversight NIST AI RMF"
+  },
+  {
+    "id": "hk-bank-genai",
+    "title": "Hong Kong Bank GenAI Customer Chatbot",
+    "badge": "Privacy & GenAI",
+    "jurisdiction": "Hong Kong / APAC",
+    "domain": "Financial Services & Consumer Support",
+    "system_type": "Third-Party LLM + Internal RAG",
+    "summary": "A retail bank in Hong Kong integrates a third-party Generative AI model with its customer FAQ and account-policy database to answer credit card and mortgage questions 24/7.",
+    "details": "Customers can type free-text questions that sometimes include personal details (HKID numbers, salary figures). The bank wants to ensure the bot doesn't hallucinate interest rates, leak customer data to the third-party vendor, or mislead users into thinking they are speaking with a human advisor.",
+    "key_risks": [
+      "Confabulation / hallucinated financial terms",
+      "Personal data leakage via prompts or vendor logging",
+      "Lack of user disclosure that they are chatting with AI",
+      "Prompt injection via customer inputs"
+    ],
+    "suggested_frameworks": ["HK PCPD Model Framework", "NIST AI 600-1", "Singapore IMDA GenAI", "EU AI Act"],
+    "rag_query": "HK PCPD personal data protection procuring customising third-party AI model NIST AI 600-1 confabulation data privacy information security EU AI Act Article 50 chatbot transparency"
+  },
+  {
+    "id": "frontier-compute-run",
+    "title": "Frontier Model Training Run (>10^25 FLOPs)",
+    "badge": "Systemic Risk",
+    "jurisdiction": "Global / EU Market",
+    "domain": "Foundation Model Development",
+    "system_type": "General-Purpose AI (GPAI)",
+    "summary": "An AI lab trains a new multimodal general-purpose foundation model using over 10^25 floating-point operations (FLOPs) and plans to release it commercially and via API across global markets, including the EU.",
+    "details": "Internal tests show strong autonomous coding and persuasion capabilities. The security team is concerned about protecting model weights from theft, running pre-release red-teaming evaluations, and reporting serious incidents.",
+    "key_risks": [
+      "Dual-use cyber or CBRN misuse potential",
+      "Model weight theft / inadequate InfoSec",
+      "Insufficient pre-deployment capability evaluations",
+      "Unreported downstream safety incidents"
+    ],
+    "suggested_frameworks": ["EU AI Act (GPAI)", "NIST AI 600-1", "Singapore IMDA GenAI"],
+    "rag_query": "EU AI Act general-purpose AI model systemic risk 10^25 FLOPs Article 51 Article 55 model evaluations cybersecurity serious incidents NIST AI 600-1 information security"
+  },
+  {
+    "id": "public-emotion-camera",
+    "title": "Workplace & Retail Emotion Recognition AI",
+    "badge": "Prohibited / Red Line",
+    "jurisdiction": "EU & Cross-Border",
+    "domain": "Biometrics & Workplace Monitoring",
+    "system_type": "Real-Time Computer Vision",
+    "summary": "A logistics company wants to install smart cameras in its warehouse and break areas to infer employee emotions, stress levels, and engagement in real time.",
+    "details": "Management argues the goal is workplace safety and productivity scoring. Video feeds are analyzed continuously and linked to shift performance reviews.",
+    "key_risks": [
+      "Intrusive biometric surveillance & dignity harm",
+      "Unscientific emotion inference across cultures",
+      "Potential outright legal prohibition in the EU",
+      "Sensitive personal data collection without meaningful consent"
+    ],
+    "suggested_frameworks": ["EU AI Act (Art. 5)", "HK PCPD Model Framework"],
+    "rag_query": "EU AI Act Article 5 prohibited AI practices emotion recognition workplace biometric categorisation HK PCPD personal data human oversight"
+  }
+]
