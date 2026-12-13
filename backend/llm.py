@@ -174,6 +174,7 @@ class LocalLLMProvider:
         temperature: float = 0.1,
         num_ctx: int = 4096,
         num_predict: int = 420,
+        json_mode: bool = False,
     ) -> Optional[str]:
         """
         Dispatch chat completion to Gemini, Groq/OpenAI, or local Ollama.
@@ -183,10 +184,18 @@ class LocalLLMProvider:
 
         if backend == "gemini":
             api_key = os.environ["GEMINI_API_KEY"]
+            gen_cfg: Dict[str, Any] = {
+                "temperature": temperature,
+                "maxOutputTokens": 4096,
+                "thinkingConfig": {"thinkingBudget": 0},
+            }
+            if json_mode:
+                gen_cfg["responseMimeType"] = "application/json"
+
             payload = {
                 "systemInstruction": {"parts": [{"text": system_prompt}]},
                 "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
-                "generationConfig": {"temperature": temperature, "maxOutputTokens": 1500},
+                "generationConfig": gen_cfg,
             }
             candidates = [GEMINI_MODEL] + [
                 m for m in GEMINI_FALLBACK_MODELS if m != GEMINI_MODEL
@@ -200,6 +209,15 @@ class LocalLLMProvider:
                     json=payload,
                     timeout=55.0,
                 )
+                # Retry once without thinkingConfig if a model rejects it
+                if resp.status_code == 400 and "thinkingConfig" in payload["generationConfig"]:
+                    fallback_cfg = {k: v for k, v in gen_cfg.items() if k != "thinkingConfig"}
+                    resp = httpx.post(
+                        url,
+                        headers={"x-goog-api-key": api_key},
+                        json={**payload, "generationConfig": fallback_cfg},
+                        timeout=55.0,
+                    )
                 if resp.status_code in (400, 404):
                     last_resp = resp
                     continue
@@ -308,7 +326,8 @@ class LocalLLMProvider:
             "5. Keep your answer concise (120–180 words, bullet points where helpful) and readable."
         )
 
-        context_str = _format_context_blocks(chunks)
+        max_chars = 5000 if self._active_backend() in ("gemini", "groq", "openai") else 1800
+        context_str = _format_context_blocks(chunks, max_chars_per_chunk=max_chars)
         user_prompt = (
             f"QUESTION:\n{question}\n\n"
             f"SOURCE EXCERPTS:\n{context_str}\n\n"
@@ -398,14 +417,21 @@ class LocalLLMProvider:
             '"refused": true and explain why in "summary". Never invent citations or clauses.'
         )
 
-        context_str = _format_context_blocks(chunks)
+        max_chars = 5000 if self._active_backend() in ("gemini", "groq", "openai") else 1800
+        context_str = _format_context_blocks(chunks, max_chars_per_chunk=max_chars)
         user_prompt = (
             f"SCENARIO:\n{scenario_text}\n\n"
             f"SOURCE EXCERPTS:\n{context_str}\n\n"
             "Respond with valid JSON only."
         )
 
-        raw = self.chat(system_prompt, user_prompt, temperature=0.1, num_predict=420)
+        raw = self.chat(
+            system_prompt,
+            user_prompt,
+            temperature=0.1,
+            num_predict=420,
+            json_mode=True,
+        )
         if raw is None:
             top = chunks[:4]
             seen_fw: List[str] = []

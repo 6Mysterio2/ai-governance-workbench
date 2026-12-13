@@ -80,6 +80,9 @@ class HybridPolicyRetriever:
             c["chunk_id"]: content_tokens(f"{c['doc_name']} {c['section']} {c['text']}")
             for c in self.chunks
         }
+        self.section_tokens: Dict[str, Set[str]] = {
+            c["chunk_id"]: content_tokens(c["section"]) for c in self.chunks
+        }
         self.tokenized_corpus = [
             tokenize(f"{c['doc_name']} {c['section']} {c['section']} {c['text']}")
             for c in self.chunks
@@ -230,8 +233,12 @@ class HybridPolicyRetriever:
             if b_rank is not None:
                 rrf += 1.0 / (rrf_k + b_rank)
             if self.mode == "bm25-only":
-                # Slightly reward chunks that cover more distinct query terms
-                rrf += coverage * 0.015
+                # Reward chunks covering query terms, matching section headings, and opening section clauses
+                s_tokens = self.section_tokens.get(cid, set())
+                sec_cov = len(q_content & s_tokens) / len(q_content) if q_content else 0.0
+                rrf += coverage * 0.015 + sec_cov * 0.014
+                if c_tokens and chunk["text"].startswith(chunk["section"]):
+                    rrf += 0.006
 
             fused.append(
                 {
