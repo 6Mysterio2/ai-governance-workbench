@@ -115,7 +115,7 @@ function renderClauseCard(clause) {
       <div class="clause-card-head">
         <div class="clause-card-id">
           <span class="fw-chip ${fwCls}">${escapeHtml(clause.code)}</span>
-          <span class="clause-ref">${escapeHtml(clause.ref)}</span>
+          <span class="clause-ref">§ ${escapeHtml(clause.ref)}</span>
         </div>
         <div class="clause-card-id">
           ${inForcePill}
@@ -511,56 +511,84 @@ function renderModuleDetail(mod) {
   const next = idx >= 0 && idx < state.modules.length - 1 ? state.modules[idx + 1] : null;
 
   container.innerHTML = `
-    <div style="margin-bottom:14px;">
-      <a href="/course/" style="font-size:0.86rem; font-weight:600;">← All modules</a>
+    <div style="margin-bottom:16px;">
+      <a href="/course/" style="font-size:0.86rem; font-weight:500;">← All modules</a>
     </div>
-    <article class="panel-card">
-      <div class="module-header">
-        <div>
-          <div class="module-meta">
-            <span class="module-num">Module ${escapeHtml(mod.number)} · ${escapeHtml(mod.estimated_minutes)} min</span>
-            ${sourcesHtml}
+    <div class="module-layout">
+      <aside class="module-toc" aria-label="On this page">
+        <div class="module-toc-title">On this page</div>
+        <nav class="module-toc-nav">
+          <a href="#mod-overview">Overview</a>
+          <a href="#mod-why">Why it matters</a>
+          <a href="#mod-concepts">Key ideas</a>
+          <a href="#mod-rules">What the rules say</a>
+          <a href="#mod-clauses">See the clause</a>
+          <a href="#mod-takeaway">Takeaway</a>
+          <a href="#mod-quiz">Quick check</a>
+        </nav>
+      </aside>
+
+      <article class="module-monograph">
+        <header class="monograph-section monograph-header" id="mod-overview">
+          <div class="module-header">
+            <div>
+              <div class="module-meta">
+                <span class="module-num">Module ${escapeHtml(mod.number)} · ${escapeHtml(mod.estimated_minutes)} min</span>
+                ${sourcesHtml}
+              </div>
+              <h1 style="margin:0 0 8px;">${escapeHtml(mod.title)}</h1>
+              <p class="module-subtitle">${escapeHtml(mod.subtitle)}</p>
+            </div>
+            <button type="button" id="moduleStudyBtn" class="study-toggle ${studied ? "studied" : ""}" aria-pressed="${studied}">
+              ${studied ? "✓ Studied" : "Mark studied"}
+            </button>
           </div>
-          <h1 style="margin:0 0 6px; font-size:1.55rem; line-height:1.25;">${escapeHtml(mod.title)}</h1>
-          <p class="module-subtitle">${escapeHtml(mod.subtitle)}</p>
+          ${objectivesHtml}
+        </header>
+
+        <section class="monograph-section" id="mod-why">
+          <div class="section-label">Why it matters</div>
+          <div class="risk-box">${escapeHtml(mod.ai_risk_intro)}</div>
+        </section>
+
+        <section class="monograph-section" id="mod-concepts">
+          <div class="section-label">Key ideas</div>
+          <div class="concepts-grid">${conceptsHtml}</div>
+        </section>
+
+        <section class="monograph-section" id="mod-rules">
+          <div class="section-label">What the rules say</div>
+          <div class="policy-list">${policiesHtml}</div>
+        </section>
+
+        <section class="monograph-section" id="mod-clauses">
+          <div class="section-label">See the clause</div>
+          <div class="clause-prompts-list">${promptsHtml}</div>
+        </section>
+
+        <section class="monograph-section" id="mod-takeaway">
+          <div class="takeaway-box" style="margin-top:0;">
+            <strong>Takeaway:</strong> ${escapeHtml(mod.takeaway)}
+          </div>
+        </section>
+
+        <section class="monograph-section monograph-section-last" id="mod-quiz">
+          ${quizHtml}
+        </section>
+
+        <div class="module-pager">
+          ${
+            prev
+              ? `<a class="btn btn-secondary" href="/course/module.html?id=${encodeURIComponent(getModuleShortId(prev))}">← Module ${prev.number}</a>`
+              : `<span></span>`
+          }
+          ${
+            next
+              ? `<a class="btn btn-primary" href="/course/module.html?id=${encodeURIComponent(getModuleShortId(next))}">Module ${next.number} →</a>`
+              : `<a class="btn btn-primary" href="/cases/">Try Case Studies →</a>`
+          }
         </div>
-        <button type="button" id="moduleStudyBtn" class="study-toggle ${studied ? "studied" : ""}" aria-pressed="${studied}">
-          ${studied ? "✓ Studied" : "Mark studied"}
-        </button>
-      </div>
-
-      ${objectivesHtml}
-
-      <div class="section-label">Why it matters</div>
-      <div class="risk-box">${escapeHtml(mod.ai_risk_intro)}</div>
-
-      <div class="section-label">Key ideas</div>
-      <div class="concepts-grid">${conceptsHtml}</div>
-
-      <div class="section-label">What the rules say</div>
-      <div class="policy-list">${policiesHtml}</div>
-
-      <div class="section-label">See the clause</div>
-      <div class="clause-prompts-list">${promptsHtml}</div>
-
-      <div class="takeaway-box">
-        <strong>Takeaway:</strong> ${escapeHtml(mod.takeaway)}
-      </div>
-
-      ${quizHtml}
-    </article>
-
-    <div class="module-pager">
-      ${
-        prev
-          ? `<a class="btn btn-secondary" href="/course/module.html?id=${encodeURIComponent(getModuleShortId(prev))}">← Module ${prev.number}</a>`
-          : `<span></span>`
-      }
-      ${
-        next
-          ? `<a class="btn btn-primary" href="/course/module.html?id=${encodeURIComponent(getModuleShortId(next))}">Module ${next.number} →</a>`
-          : `<a class="btn btn-primary" href="/cases/">Try Case Studies →</a>`
-      }
+      </article>
     </div>
   `;
 
@@ -1184,6 +1212,10 @@ async function initResourcesPage() {
 /* ==================== BOOTSTRAP ==================== */
 document.addEventListener("DOMContentLoaded", async () => {
   initMobileNav();
+  if (state.page === "home") {
+    const heroPreview = document.querySelector(".home-hero-preview");
+    if (heroPreview) wireClauseInteractions(heroPreview);
+  }
   if (state.page === "course") await initCourseOverviewPage();
   if (state.page === "module") await initModuleDetailPage();
   if (state.page === "cases") await initCasesPage();
